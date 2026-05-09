@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>SteP-met Challenge AI Support Center</title>
+<style>
+body{background:#020817;color:white;font-family:Arial;margin:0}
+.header{padding:28px;border-bottom:1px solid #1e293b}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:24px}
+.card{background:#071126;border:1px solid #1e293b;border-radius:18px;padding:22px}
+.metric{font-size:40px;font-weight:bold}
+.section{margin:24px;background:#071126;border:1px solid #1e293b;border-radius:18px;padding:24px}
+.chatbox{background:#020617;border:1px solid #334155;border-radius:14px;padding:18px}
+input{width:80%;padding:12px;background:#020617;border:1px solid #334155;color:white;border-radius:10px}
+button{padding:12px 18px;background:#0f172a;border:1px solid #334155;color:white;border-radius:10px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:14px;border-bottom:1px solid #1e293b;text-align:left}
+.status{color:#22c55e;font-weight:bold}
+</style>
+</head>
+<body>
+
+<div class="header">
+<h1>SteP-met Challenge AI Support Center</h1>
+<div>24/7 KI-Support · Copilot 365 · Teams Connector</div>
+</div>
+
+<div class="grid">
+<div class="card"><div>Support AI</div><div class="metric">LIVE</div></div>
+<div class="card"><div>API Status</div><div class="metric">OK</div></div>
+<div class="card"><div>Copilot Connector</div><div class="metric">READY</div></div>
+<div class="card"><div>Knowledge Base</div><div class="metric">24/7</div></div>
+</div>
+
+<div class="section">
+<h2>Live KI-Supportchat</h2>
+
+<div class="chatbox">
+<b>Frage an den Support:</b><br><br>
+
+<input id="supportquestion" placeholder="z.B. Warum funktioniert meine Matchanalyse nicht?">
+<button onclick="sendSupport()">Senden</button>
+
+<div id="supportresponse" style="margin-top:20px;"></div>
+</div>
+</div>
+
+<div class="section">
+<h2>Support & Integrationen</h2>
+
+<table>
+<tr><th>Service</th><th>Status</th><th>Beschreibung</th></tr>
+<tr><td>Swagger/OpenAPI</td><td class="status">LIVE</td><td>API Dokumentation aktiv</td></tr>
+<tr><td>Microsoft Teams</td><td class="status">READY</td><td>Teams Support Connector vorbereitet</td></tr>
+<tr><td>Copilot 365</td><td class="status">READY</td><td>KI-Support & Enterprise Chat</td></tr>
+<tr><td>Sports AI Layer</td><td class="status">ACTIVE</td><td>Match- und Spieleranalysen</td></tr>
+<tr><td>Marketplace Readiness</td><td class="status">TRL 7</td><td>Azure-Deployment-fähig</td></tr>
+</table>
+</div>
+
+<script>
+async function sendSupport(){
+ try{
+  const q=document.getElementById("supportquestion").value;
+  const res=await fetch("/api/challenge/support/chat",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({question:q})
+  });
+  const data=await res.json();
+  document.getElementById("supportresponse").innerHTML=
+   "<b>AI Support:</b><br><br>"+(data.answer||JSON.stringify(data));
+ }catch(err){
+  document.getElementById("supportresponse").innerHTML=
+   "<b>Fehler:</b><br><br>Support API momentan nicht erreichbar.";
+ }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>SteP-met Challenge AI Analytics</title>
+<style>
+body{background:#020817;color:white;font-family:Arial;margin:0}
+.header{padding:28px;border-bottom:1px solid #1e293b}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;padding:24px}
+.card{background:#071126;border:1px solid #1e293b;border-radius:18px;padding:22px}
+.metric{font-size:40px;font-weight:bold}
+.section{margin:24px;background:#071126;border:1px solid #1e293b;border-radius:18px;padding:24px}
+.badge{display:inline-block;margin:6px;padding:10px 14px;background:#0f172a;border:1px solid #334155;border-radius:10px}
+.chatbox{background:#020617;border:1px solid #334155;border-radius:14px;padding:18px}
+input{width:80%;padding:12px;background:#020617;border:1px solid #334155;color:white;border-radius:10px}
+button{padding:12px 18px;background:#0f172a;border:1px solid #334155;color:white;border-radius:10px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:14px;border-bottom:1px solid #1e293b;text-align:left}
+.status{color:#22c55e;font-weight:bold}
+</style>
+</head>
+<body>
+
+<div class="header">
+<h1>SteP-met Challenge AI Analytics</h1>
+<div>Marketplace-ready Sports Intelligence Dashboard · Copilot · Teams · ML Layer</div>
+</div>
+
+<div class="grid">
+<div class="card"><div>Matches</div><div class="metric">128</div></div>
+<div class="card"><div>Teams</div><div class="metric">24</div></div>
+<div class="card"><div>Players</div><div class="metric">412</div></div>
+<div class="card"><div>AI Risk Score</div><div class="metric">0.42</div></div>
+<div class="card"><div>System Status</div><div class="metric">LIVE</div></div>
+</div>
+
+<div class="section">
+<h2>Trainer AI Coach</h2>
+
+<div class="chatbox">
+<b>Frage an den AI Coach:</b><br><br>
+
+<input id="coachquestion" placeholder="z.B. Wie verbessern wir unser Pressing?">
+<button onclick="sendCoach()">Senden</button>
+
+<div id="coachresponse" style="margin-top:20px;"></div>
+</div>
+</div>
+
+<div class="section">
+<h2>Trainerfunktionen</h2>
+
+<div class="badge">Teamanalyse</div>
+<div class="badge">Spieleranalyse</div>
+<div class="badge">Trainingsplanung</div>
+<div class="badge">KI Matchanalyse</div>
+<div class="badge">Copilot 365</div>
+<div class="badge">Teams Connector</div>
+</div>
+
+<div class="section">
+<h2>AI Insights Feed</h2>
+
+<table>
+<tr><th>Team</th><th>Analyse</th><th>Empfehlung</th><th>Status</th></tr>
+<tr><td>Falcons</td><td>Defensive Umschaltmomente schwach</td><td>5v4 Transition Training</td><td class="status">Aktiv</td></tr>
+<tr><td>Sharks</td><td>Passfehlerquote erhöht</td><td>Pressing & Passgenauigkeit</td><td class="status">Aktiv</td></tr>
+<tr><td>Tigers</td><td>Belastungsindex hoch</td><td>Regeneration erhöhen</td><td class="status">Monitoring</td></tr>
+</table>
+</div>
+
+<script>
+async function sendCoach(){
+ try{
+  const q=document.getElementById("coachquestion").value;
+  const res=await fetch("/api/challenge/coach/chat",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({question:q})
+  });
+  const data=await res.json();
+  document.getElementById("coachresponse").innerHTML=
+   "<b>AI Coach:</b><br><br>"+(data.answer||JSON.stringify(data));
+ }catch(err){
+  document.getElementById("coachresponse").innerHTML=
+   "<b>Fehler:</b><br><br>Coach API momentan nicht erreichbar.";
+ }
+}
+</script>
+
+</body>
+</html>

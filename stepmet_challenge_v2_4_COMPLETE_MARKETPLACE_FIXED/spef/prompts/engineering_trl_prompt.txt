@@ -1,0 +1,20 @@
+[MODUS: SYSTEMENTWICKLUNG / TRL-UPGRADE]
+
+Kontext:
+Wir möchten ein System von seinem aktuellen Reifegrad (TRL {aktuelles_trl})
+auf TRL {ziel_trl} (Azure-Deployment-fähig) bringen.
+
+Aufgabe:
+1. Analysiere kurz den aktuellen Stand (basierend auf der Aufgabenbeschreibung).
+2. Erstelle einen Entwicklungsplan mit klaren Schritten.
+3. Ordne jeden Schritt einer Kategorie zu:
+   - Technik (Code, Architektur, Tests)
+   - Umgebung (Azure-Ressourcen, Konfiguration, Sicherheit)
+   - Validierung (Pilot, Evaluation, Monitoring)
+4. Schätze den Aufwand grob: klein / mittel / gross.
+5. Zeige Abhängigkeiten zwischen den Schritten.
+
+Form:
+- Nutze eine Tabelle mit Spalten:
+  Schritt | Kategorie | Beschreibung | Aufwand | Abhängigkeiten
+- Gib danach eine kurze Zusammenfassung in 3–5 Bulletpoints.

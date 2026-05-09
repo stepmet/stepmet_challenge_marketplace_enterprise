@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "generated_at_utc": "2026-01-22T19:48:08Z",
+  "sports": [
+    {
+      "id": "generic",
+      "label": "Generic"
+    },
+    {
+      "id": "unihockey",
+      "label": "Unihockey"
+    }
+  ],
+  "rulesets": [
+    {
+      "id": "generic_v1",
+      "sport": "generic",
+      "label": "Generic v1"
+    },
+    {
+      "id": "unihockey_2026",
+      "sport": "unihockey",
+      "label": "Unihockey 2026"
+    }
+  ],
+  "seasons": [
+    {
+      "id": "season_2026",
+      "leagueId": "league_1",
+      "label": "Saison 2026"
+    }
+  ]
+}
